@@ -4,6 +4,7 @@ import {
     ClipboardList,
     FolderTree,
     LayoutGrid,
+    Package,
     ShieldCheck,
     Store,
 } from '@lucide/vue';
@@ -25,6 +26,7 @@ import { dashboard as adminDashboard } from '@/routes/admin';
 import { index as adminCategories } from '@/routes/admin/categories';
 import { index as adminShops } from '@/routes/admin/shops';
 import { dashboard as sellerDashboard } from '@/routes/seller';
+import { index as sellerProducts } from '@/routes/seller/products';
 import type { NavItem } from '@/types';
 
 interface Access {
@@ -48,11 +50,18 @@ const mainNavItems = computed<NavItem[]>(() => {
     ];
 
     if (access.value?.isSeller) {
-        items.push({
-            title: 'Dashboard Toko',
-            href: sellerDashboard(),
-            icon: Store,
-        });
+        items.push(
+            {
+                title: 'Dashboard Toko',
+                href: sellerDashboard(),
+                icon: Store,
+            },
+            {
+                title: 'Produk',
+                href: sellerProducts(),
+                icon: Package,
+            },
+        );
     }
 
     if (access.value?.isAdmin) {

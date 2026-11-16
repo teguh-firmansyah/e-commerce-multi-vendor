@@ -23,6 +23,25 @@ class CategoryTree
     }
 
     /**
+     * @return array<int, array{id: int, label: string}>
+     */
+    public function selectOptions(): array
+    {
+        $options = [];
+
+        foreach ($this->flatten() as $node) {
+            if ($node['category']->is_active) {
+                $options[] = [
+                    'id' => $node['category']->id,
+                    'label' => str_repeat('— ', $node['depth'] - 1).$node['category']->name,
+                ];
+            }
+        }
+
+        return $options;
+    }
+
+    /**
      * @param  Collection<int, Collection<int, Category>>  $grouped
      * @return array<int, array{category: Category, depth: int}>
      */

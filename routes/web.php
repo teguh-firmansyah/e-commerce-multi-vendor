@@ -5,6 +5,8 @@ use App\Http\Controllers\Admin\ShopReviewController;
 use App\Http\Controllers\Customer\DashboardController;
 use App\Http\Controllers\Customer\ShopApplicationController;
 use App\Http\Controllers\Customer\ShopProfileController;
+use App\Http\Controllers\Seller\ProductController;
+use App\Http\Controllers\Seller\ProductStockController;
 use Illuminate\Support\Facades\Route;
 
 Route::inertia('/', 'Welcome')->name('home');
@@ -25,6 +27,15 @@ Route::middleware(['auth', 'verified', 'seller'])
     ->name('seller.')
     ->group(function () {
         Route::inertia('dashboard', 'Seller/Dashboard')->name('dashboard');
+
+        Route::get('products', [ProductController::class, 'index'])->name('products.index');
+        Route::get('products/create', [ProductController::class, 'create'])->name('products.create');
+        Route::post('products', [ProductController::class, 'store'])->name('products.store');
+        Route::get('products/{product}/edit', [ProductController::class, 'edit'])->name('products.edit');
+        Route::patch('products/{product}', [ProductController::class, 'update'])->name('products.update');
+        Route::post('products/{product}/status', [ProductController::class, 'status'])->name('products.status');
+        Route::post('products/{product}/variants/{variant}/stock', [ProductStockController::class, 'store'])
+            ->name('products.variants.stock');
     });
 
 Route::middleware(['auth', 'verified', 'admin'])
